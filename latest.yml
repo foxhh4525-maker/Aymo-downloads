@@ -1,0 +1,8 @@
+version: 1.0.7
+files:
+  - url: AYMO-Setup.exe
+    sha512: uZXKq2B+D0ES+lUmVVoYYfzfvERefEOjliVK3UTsdY5LmRAcr0peHoqWqtdBRnpbTi4bITs6mbDBMoORPP5PkA==
+    size: 91218283
+path: AYMO-Setup.exe
+sha512: uZXKq2B+D0ES+lUmVVoYYfzfvERefEOjliVK3UTsdY5LmRAcr0peHoqWqtdBRnpbTi4bITs6mbDBMoORPP5PkA==
+releaseDate: '2026-12-25T23:48:35.749Z'
