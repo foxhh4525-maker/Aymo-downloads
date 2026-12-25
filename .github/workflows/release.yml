@@ -2,7 +2,7 @@ name: Release installers
 on:
   push:
     branches: [main]
-    paths: ['AYMO-Setup.exe', 'AYMO.apk', '.github/workflows/release.yml']
+    paths: ['AYMO-Setup.exe', 'AYMO.apk', 'latest.yml', '.github/workflows/release.yml']
 permissions:
   contents: write
 jobs:
@@ -15,3 +15,7 @@ jobs:
         run: |
           gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "AYMO v1.0.0" --notes "AYMO installers"
           gh release upload v1.0.0 AYMO-Setup.exe AYMO.apk --clobber
+          if [ -f latest.yml ]; then gh release upload v1.0.0 latest.yml --clobber; fi
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -1)
+          CODE=$("$AAPT" dump badging AYMO.apk | sed -n "s/^package:.* versionCode='\([0-9]*\)'.*/\1/p")
+          gh release edit v1.0.0 --notes "AYMO installers (android=$CODE)"
